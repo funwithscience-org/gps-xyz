@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPS x, y, z and the curve</title>
-<meta name="claude:search" content="An interactive explainer about the raw x, y, z coordinates a GPS receiver computes. A cross-section chart plots about 30 places around London, New York, Charleston or Sydney and shows they lie on an arc of the Earth's radius. A 3D globe simulator lets you pick a city, see which GPS satellites are above the horizon, read their simulated signals and follow the least-squares position calculation step by step, then move the satellites to see the fix break.">
+<meta name="claude:search" content="An interactive explainer about the raw x, y, z coordinates a GPS receiver computes. A cross-section chart plots about 30 places around London, New York, Dallas, Charleston or Sydney and shows they lie on an arc of the Earth's radius. A 3D globe simulator lets you pick a city, see which GPS satellites are above the horizon, read their simulated signals and follow the least-squares position calculation step by step, then move the satellites to see the fix break.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
 <style>
 /* Plan: survey-chart look. Cool paper, ink navy, one signal-orange accent for "in view", sea blue for the globe curve. Single column, wide figures, numbers in mono. */
@@ -384,6 +384,17 @@ const P1 = {
     ['Stamford', 41.0534, -73.5387, 10], ['Princeton University', 40.3431, -74.6551, 45], ['Bear Mountain Bridge (road deck)', 41.3198, -73.9829, 47],
     ['West Point', 41.3915, -73.9560, 50], ['Morristown', 40.7968, -74.4815, 110], ['Paterson Great Falls', 40.9163, -74.1815, 20],
     ['Islip MacArthur Airport', 40.7899, -73.0976, 25], ['New Brunswick', 40.5008, -74.4474, 25], ['Unisphere, Flushing Meadows', 40.7464, -73.8451, 5]] },
+  'Dallas': { geoid: -27, pts: [
+    ['Reunion Tower', 32.7755, -96.8089, 125], ['Dealey Plaza', 32.7779, -96.8083, 128], ['AT&amp;T Stadium', 32.7477, -97.0929, 175],
+    ['American Airlines Center', 32.7905, -96.8103, 125], ['Dallas Love Field', 32.8471, -96.8520, 145], ['DFW Airport', 32.8959, -97.0372, 185],
+    ['Cotton Bowl, Fair Park', 32.7799, -96.7597, 140], ['White Rock Lake', 32.8341, -96.7228, 140], ['Southern Methodist University', 32.8451, -96.7842, 184],
+    ['Dallas Zoo', 32.7410, -96.8154, 140], ['Fort Worth Stockyards', 32.7890, -97.3486, 165], ['Sundance Square, Fort Worth', 32.7552, -97.3319, 189],
+    ['Texas Motor Speedway', 33.0351, -97.2809, 195], ['Denton', 33.2148, -97.1331, 201], ['McKinney', 33.1976, -96.6153, 192],
+    ['Plano', 33.0198, -96.6989, 203], ['Frisco', 33.1507, -96.8236, 212], ['Garland', 32.9126, -96.6389, 168],
+    ['Mesquite', 32.7668, -96.5992, 151], ['Rockwall', 32.9312, -96.4597, 180], ['Grand Prairie', 32.7460, -96.9978, 157],
+    ['Irving', 32.8140, -96.9489, 147], ['Grapevine', 32.9343, -97.0781, 195], ['Lewisville', 33.0462, -96.9942, 160],
+    ['Waxahachie', 32.3865, -96.8483, 170], ['Cedar Hill State Park', 32.6060, -96.9992, 177], ['Terrell', 32.7360, -96.2753, 155],
+    ['Cleburne', 32.3476, -97.3867, 233], ['Weatherford', 32.7593, -97.7973, 321], ['Greenville', 33.1384, -96.1108, 165]] },
   'Charleston, West Virginia': { geoid: -33, pts: [
     ['State Capitol', 38.3364, -81.6123, 186], ['Charleston Town Center', 38.3551, -81.6393, 181], ['Yeager Airport', 38.3731, -81.5932, 288],
     ['University of Charleston', 38.3320, -81.6180, 183], ['Charleston Coliseum', 38.3553, -81.6410, 181], ['South Charleston Mound', 38.3686, -81.6970, 183],
@@ -468,7 +479,7 @@ $('p1City').addEventListener('input', setP1City);
 setP1City();
 
 // ---------- Part 2: simulator state ----------
-const CITIES = [['London', 51.5074, -0.1278, 15], ['Reykjavik', 64.1466, -21.9426, 20], ['New York', 40.7128, -74.0060, 10], ['Charleston, West Virginia', 38.3498, -81.6326, 180], ['Los Angeles', 34.0522, -118.2437, 90],
+const CITIES = [['London', 51.5074, -0.1278, 15], ['Reykjavik', 64.1466, -21.9426, 20], ['New York', 40.7128, -74.0060, 10], ['Dallas', 32.7767, -96.7970, 130], ['Charleston, West Virginia', 38.3498, -81.6326, 180], ['Los Angeles', 34.0522, -118.2437, 90],
   ['Quito', -0.1807, -78.4678, 2850], ['Buenos Aires', -34.6037, -58.3816, 25], ['Cape Town', -33.9249, 18.4241, 20], ['Nairobi', -1.2921, 36.8219, 1795],
   ['Dubai', 25.2048, 55.2708, 5], ['Singapore', 1.3521, 103.8198, 15], ['Tokyo', 35.6762, 139.6503, 40], ['Sydney', -33.8688, 151.2093, 20],
   ['Auckland', -36.8485, 174.7633, 30], ['McMurdo Station, Antarctica', -77.846, 166.668, 10]].map(([name, lat, lon, h]) => ({ name, lat, lon, h, xyz: GPS.llh2ecef(lat, lon, h) }));

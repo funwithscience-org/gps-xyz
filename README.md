@@ -2,7 +2,7 @@
 
 An interactive explainer about the raw x, y, z coordinates a GPS receiver computes.
 
-- **Part 1** plots about 30 places around London, New York, Charleston (West Virginia) or Sydney side on, against a flat line and a circle of the Earth's radius.
+- **Part 1** plots about 30 places around London, New York, Dallas, Charleston (West Virginia) or Sydney side on, against a flat line and a circle of the Earth's radius.
 - **Part 2** is a globe simulator: pick a city, see which GPS satellites are above the horizon, read their simulated signals, follow the least-squares position calculation, then move the satellites and watch the fix break.
 
 The page is a single self-contained file, `docs/index.html`, served by GitHub Pages from the `docs/` folder.
